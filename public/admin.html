@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — FS Drilling and Construction Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+
+  <!-- Login view -->
+  <div id="login-view" class="admin-login">
+    <form id="login-form" class="admin-login-card">
+      <img src="/assets/logo.png" alt="FS Drilling" class="login-logo" onerror="this.style.display='none'" />
+      <h1>Staff Login</h1>
+      <p class="muted">FS Drilling and Construction Services — Admin Panel</p>
+      <a href="/" class="back-link">← Back to website</a>
+      <input type="text" id="login-username" placeholder="Username" autocomplete="username" required />
+      <div class="password-wrap">
+        <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required />
+        <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password">👁</button>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+      <p id="login-error" class="form-status error"></p>
+    </form>
+  </div>
+
+  <!-- Dashboard view -->
+  <div id="dashboard-view" class="admin-dashboard hidden">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.png" alt="FS Drilling" onerror="this.style.display='none'" />
+        <h2 id="sidebar-brand-title">FS Panel</h2>
+      </div>
+      <nav>
+        <button class="tab-btn active" data-tab="overview">📊 Overview</button>
+        <button class="tab-btn" data-tab="messages">✉️ Messages <span id="unread-badge" class="badge hidden"></span></button>
+        <button class="tab-btn" data-tab="services">🧰 Services</button>
+        <button class="tab-btn" data-tab="testimonials">⭐ Testimonials</button>
+        <button class="tab-btn" data-tab="faqs">❓ FAQ</button>
+        <button class="tab-btn" data-tab="users">👤 Users</button>
+        <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+      </nav>
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebar-avatar">A</div>
+        <div class="sidebar-user-info">
+          <strong id="sidebar-username">admin</strong>
+          <span class="role-badge" id="sidebar-role">admin</span>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn btn-whatsapp">Log Out</button>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <p class="topbar-greeting" id="topbar-greeting">Welcome back</p>
+          <p class="topbar-sub">Manage your website content and messages</p>
+        </div>
+        <a href="/" target="_blank" class="btn btn-sm">🌐 View Website</a>
+      </header>
+
+      <!-- Overview -->
+      <section id="tab-overview" class="tab-panel">
+        <h1>Overview</h1>
+        <div class="stats-grid admin-stats">
+          <div class="stat"><strong id="stat-messages">0</strong><span>Total Messages</span></div>
+          <div class="stat stat-alert"><strong id="stat-unread">0</strong><span>Unread</span></div>
+          <div class="stat"><strong id="stat-services">0</strong><span>Services</span></div>
+          <div class="stat"><strong id="stat-users">0</strong><span>Users</span></div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="admin-card">
+            <h3>Messages — Last 7 Days</h3>
+            <div id="messages-chart" class="bar-chart"></div>
+          </div>
+          <div class="admin-card">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions">
+              <button class="btn btn-primary" onclick="document.querySelector('[data-tab=messages]').click()">✉️ View Messages</button>
+              <button class="btn" onclick="document.querySelector('[data-tab=services]').click(); document.getElementById('add-service-btn').click()">🧰 Add Service</button>
+              <a href="/" target="_blank" class="btn">🌐 View Website</a>
+            </div>
+            <h3 style="margin-top:24px">Site Status</h3>
+            <ul class="status-list">
+              <li><span class="dot dot-green"></span> Website live</li>
+              <li><span class="dot" id="status-chatbot"></span> <span id="status-chatbot-text">Chatbot</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Recent Messages</h3>
+          <div id="recent-messages" class="messages-list"></div>
+        </div>
+      </section>
+
+      <!-- Messages -->
+      <section id="tab-messages" class="tab-panel hidden">
+        <h1>Messages</h1>
+        <div id="messages-list" class="messages-list"></div>
+      </section>
+
+      <!-- Services -->
+      <section id="tab-services" class="tab-panel hidden">
+        <h1>Services</h1>
+        <button id="add-service-btn" class="btn btn-primary">+ Add Service</button>
+        <div id="services-list" class="services-admin-list"></div>
+
+        <div id="service-form-wrap" class="admin-card hidden">
+          <h3 id="service-form-title">Add Service</h3>
+          <form id="service-form">
+            <input type="hidden" id="svc-id" />
+            <input type="text" id="svc-title" placeholder="Service title" required />
+            <textarea id="svc-description" placeholder="Description" rows="3" required></textarea>
+            <div class="icon-field">
+              <input type="text" id="svc-icon" placeholder="Icon emoji (e.g. 💧)" maxlength="4" />
+              <button type="button" id="icon-browse-btn" class="btn btn-sm">🔍 Browse Icons</button>
+            </div>
+            <div id="icon-picker" class="icon-picker hidden"></div>
+            <div class="form-row">
+              <label><input type="checkbox" id="svc-featured" /> Featured</label>
+              <input type="number" id="svc-sort" placeholder="Sort order" min="0" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save</button>
+              <button type="button" id="service-cancel" class="btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="tab-testimonials" class="tab-panel hidden">
+        <h1>Testimonials</h1>
+        <button id="add-testimonial-btn" class="btn btn-primary">+ Add Testimonial</button>
+        <div id="testimonials-list" class="services-admin-list"></div>
+        <div id="testimonial-form-wrap" class="admin-card hidden">
+          <h3 id="testimonial-form-title">Add Testimonial</h3>
+          <form id="testimonial-form">
+            <input type="hidden" id="tm-id" />
+            <textarea id="tm-quote" placeholder="Testimonial text" rows="3" required></textarea>
+            <input type="text" id="tm-author" placeholder="Author (e.g. Kwame A., homeowner)" required />
+            <div class="form-row">
+              <label>Rating (1-5) <input type="number" id="tm-rating" min="1" max="5" value="5" /></label>
+              <input type="number" id="tm-sort" placeholder="Sort order" min="0" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save</button>
+              <button type="button" id="testimonial-cancel" class="btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section id="tab-faqs" class="tab-panel hidden">
+        <h1>FAQ</h1>
+        <button id="add-faq-btn" class="btn btn-primary">+ Add Question</button>
+        <div id="faqs-list" class="services-admin-list"></div>
+        <div id="faq-form-wrap" class="admin-card hidden">
+          <h3 id="faq-form-title">Add Question</h3>
+          <form id="faq-form">
+            <input type="hidden" id="faq-id" />
+            <input type="text" id="faq-question" placeholder="Question" required />
+            <textarea id="faq-answer" placeholder="Answer" rows="3" required></textarea>
+            <input type="number" id="faq-sort" placeholder="Sort order" min="0" />
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save</button>
+              <button type="button" id="faq-cancel" class="btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Users -->
+      <section id="tab-users" class="tab-panel hidden">
+        <h1>Users</h1>
+        <div class="admin-card">
+          <h3>Add New User</h3>
+          <form id="user-form" style="margin-top:16px">
+            <label>Username
+              <input type="text" id="user-username" placeholder="e.g. editor1" required />
+            </label>
+            <label>Password
+              <input type="password" id="user-password" placeholder="Min 8 characters" minlength="8" required />
+            </label>
+            <label>Role
+              <select id="user-role">
+                <option value="editor">Editor</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary">Add User</button>
+          </form>
+          <p id="user-status" class="form-status"></p>
+        </div>
+        <div id="users-list" class="services-admin-list"></div>
+      </section>
+
+      <!-- Settings -->
+      <section id="tab-settings" class="tab-panel hidden">
+        <h1>Site Settings</h1>
+        <form id="settings-form" class="admin-card">
+          <label>Business Name <input type="text" id="set-business_name" /></label>
+          <label>Phone (with country code, e.g. +233...) <input type="text" id="set-phone" /></label>
+          <label>WhatsApp (digits only, e.g. 233...) <input type="text" id="set-whatsapp" /></label>
+          <label>Email <input type="email" id="set-email" /></label>
+          <label>Address <input type="text" id="set-address" /></label>
+          <label>Working Hours <input type="text" id="set-hours" /></label>
+          <label class="checkbox-label"><input type="checkbox" id="set-chatbot_enabled" /> Chatbot enabled</label>
+          <label>Chatbot Welcome Message <textarea id="set-welcome_message" rows="3"></textarea></label>
+          <label>Chatbot Fallback Message <textarea id="set-fallback_message" rows="2"></textarea></label>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+          <p id="settings-status" class="form-status"></p>
+        </form>
+
+        <form id="password-form" class="admin-card">
+          <h3>Change Password</h3>
+          <label>Current Password <input type="password" id="pw-current" autocomplete="current-password" required /></label>
+          <label>New Password <input type="password" id="pw-new" autocomplete="new-password" minlength="8" required /></label>
+          <label>Confirm New Password <input type="password" id="pw-confirm" autocomplete="new-password" minlength="8" required /></label>
+          <button type="submit" class="btn btn-primary">Update Password</button>
+          <p id="password-status" class="form-status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

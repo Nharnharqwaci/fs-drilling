@@ -76,6 +76,7 @@ code { background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; fon
 }
 .nav a:hover { color: var(--ink); }
 .nav a:hover::after { width: 100%; }
+.nav-call { display: none; }
 .nav-toggle {
   display: none; background: none; border: 1px solid var(--line); font-size: 1.4rem;
   color: var(--ink); cursor: pointer; padding: 6px 10px; border-radius: var(--radius-sm);
@@ -634,6 +635,7 @@ code { background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; fon
 
   /* Mobile nav */
   .nav-toggle { display: block; }
+  .header-inner > .btn { display: none; }
   .nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     background: var(--card); flex-direction: column; padding: 12px 18px 18px;
@@ -643,12 +645,19 @@ code { background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; fon
   .nav.open { display: flex; }
   .nav a { padding: 12px 8px; border-bottom: 1px solid var(--paper); }
   .nav a::after { display: none; }
+  .nav .nav-call { display: inline-flex; margin-top: 10px; justify-content: center; border-bottom: none; padding: 12px 18px; }
 
   .contact-form, .contact-info-card, .admin-card { padding: 26px 20px; }
   .contact-actions .btn { flex: 1; text-align: center; }
-  .chat-widget { right: 10px; bottom: 88px; width: calc(100vw - 20px); height: min(70vh, 480px); }
-  .chat-fab { right: 76px; bottom: 20px; }
-  .whatsapp-float { right: 20px; bottom: 20px; }
+  .chat-widget {
+    top: auto; bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    left: 10px; right: 10px; width: auto; max-width: none;
+    height: min(58vh, 440px);
+    max-height: calc(100dvh - 110px);
+    border-radius: var(--radius);
+  }
+  .chat-fab { right: 76px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .whatsapp-float { right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
   .admin-dashboard { flex-direction: column; }
   .admin-sidebar {
     width: 100%; height: auto; position: static; flex-shrink: 1;

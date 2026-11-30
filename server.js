@@ -61,6 +61,7 @@ const getSetting = async (key) => {
 const publicConfig = async () => ({
   business_name: await getSetting('business_name'),
   phone: await getSetting('phone'),
+  phone_2: await getSetting('phone_2'),
   whatsapp: await getSetting('whatsapp'),
   email: await getSetting('email'),
   address: await getSetting('address'),
@@ -367,7 +368,7 @@ app.put('/api/admin/password', auth, ah(async (req, res) => {
   res.json({ ok: true });
 }));
 
-const EDITABLE_SETTINGS = ['business_name', 'phone', 'whatsapp', 'email', 'address', 'hours', 'chatbot_enabled', 'welcome_message', 'fallback_message'];
+const EDITABLE_SETTINGS = ['business_name', 'phone', 'phone_2', 'whatsapp', 'email', 'address', 'hours', 'chatbot_enabled', 'welcome_message', 'fallback_message'];
 
 app.get('/api/admin/settings', auth, adminOnly, ah(async (req, res) => {
   const rows = await db.prepare('SELECT key, value FROM settings').all();

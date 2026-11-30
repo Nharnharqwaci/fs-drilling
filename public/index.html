@@ -7,7 +7,7 @@
   <meta name="description" content="FS Drilling and Construction Services — professional drilling and construction solutions. Call, WhatsApp, or chat with us." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -36,7 +36,7 @@
     <div class="container hero-inner">
       <div class="hero-text">
         <span class="hero-badge">⭐ Trusted by 500+ clients</span>
-        <h1>FS Drilling &amp; Construction Services</h1>
+        <h1>FS Drilling <em>&amp; Construction</em> Services</h1>
         <p class="hero-sub">Reliable drilling and construction solutions delivered with precision, safety, and professionalism.</p>
         <div class="hero-actions">
           <a href="#" class="btn btn-primary phone-link" data-type="tel">📞 Call Us</a>
@@ -49,7 +49,7 @@
       </div>
       <div class="hero-media">
         <div class="video-frame hero-tilt">
-          <video controls playsinline poster="assets/video-poster.jpg" class="hero-video">
+          <video controls playsinline poster="assets/video-poster.png" class="hero-video">
             <source src="assets/promo-video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
@@ -181,6 +181,16 @@
     </form>
   </div>
   <button id="chat-fab" class="chat-fab hidden" aria-label="Open chat">💬</button>
+
+  <!-- Call number chooser -->
+  <div id="call-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <h3>Choose a number to call</h3>
+      <div id="call-options"></div>
+      <button class="modal-close" data-close>Cancel</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

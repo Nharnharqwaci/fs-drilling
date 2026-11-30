@@ -279,6 +279,7 @@ async function loadSettings() {
     const s = await api('/api/admin/settings');
     $('#set-business_name').value = s.business_name || '';
     $('#set-phone').value = s.phone || '';
+    $('#set-phone_2').value = s.phone_2 || '';
     $('#set-whatsapp').value = s.whatsapp || '';
     $('#set-email').value = s.email || '';
     $('#set-address').value = s.address || '';
@@ -294,6 +295,7 @@ $('#settings-form').addEventListener('submit', async (e) => {
   const body = {
     business_name: $('#set-business_name').value,
     phone: $('#set-phone').value,
+    phone_2: $('#set-phone_2').value,
     whatsapp: $('#set-whatsapp').value,
     email: $('#set-email').value,
     address: $('#set-address').value,

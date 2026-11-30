@@ -16,12 +16,33 @@ async function loadConfig() {
   applyConfig();
 }
 
+let phoneNumbers = [];
+
+function extractPhones() {
+  const nums = [];
+  const seen = new Set();
+  [config.phone, config.phone_2].forEach(src => {
+    const re = /\+?\d[\d\s-]{8,}/g;
+    let m;
+    while ((m = re.exec(src || '')) !== null) {
+      const tel = m[0].replace(/[^\d+]/g, '');
+      const key = tel.replace(/\D/g, '');
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      nums.push({ tel, label: m[0].trim() });
+    }
+  });
+  return nums;
+}
+
 function applyConfig() {
   const phone = config.phone || '';
   const wa = config.whatsapp || '';
   const waLink = wa ? `https://wa.me/${wa}?text=${encodeURIComponent('Hello FS Drilling and Construction Services')}` : '#';
+  phoneNumbers = extractPhones();
+  const telNum = phoneNumbers.length ? phoneNumbers[0].tel : '';
 
-  $$('.phone-link').forEach(el => { el.href = phone ? `tel:${phone}` : '#'; });
+  $$('.phone-link').forEach(el => { el.href = telNum ? `tel:${telNum}` : '#'; });
   $$('.wa-link').forEach(el => { el.href = waLink; });
 
   $('#hero-phone').textContent = phone || '';
@@ -31,7 +52,7 @@ function applyConfig() {
 
   if ($('#contact-phone')) {
     $('#contact-phone').textContent = phone;
-    $('#contact-phone').href = phone ? `tel:${phone}` : '#';
+    $('#contact-phone').href = telNum ? `tel:${telNum}` : '#';
     $('#contact-whatsapp').textContent = wa ? `+${wa}` : '';
     $('#contact-whatsapp').href = waLink;
     $('#contact-email').textContent = config.email || '';
@@ -204,6 +225,32 @@ $('#chat-form').addEventListener('submit', async (e) => {
     typing.remove();
     addBotMessage('Connection error. Please try again or reach us by phone/WhatsApp.');
   }
+});
+
+// ---------- Call number chooser ----------
+
+const callModal = $('#call-modal');
+const callOptions = $('#call-options');
+
+function openCallModal() {
+  callOptions.innerHTML = phoneNumbers.map((p, i) => `
+    <a class="call-option" href="tel:${p.tel}">
+      📞 ${escapeHtml(p.label)}${i === 0 ? ' <span class="call-tag">Primary</span>' : ''}
+    </a>`).join('');
+  callModal.classList.remove('hidden');
+}
+
+function closeCallModal() { callModal.classList.add('hidden'); }
+
+callModal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeCallModal));
+callOptions.addEventListener('click', (e) => { if (e.target.closest('a')) closeCallModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCallModal(); });
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('.phone-link');
+  if (!link || phoneNumbers.length < 2) return;
+  e.preventDefault();
+  openCallModal();
 });
 
 // ---------- Helpers ----------

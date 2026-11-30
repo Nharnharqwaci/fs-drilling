@@ -88,8 +88,9 @@ async function init() {
 // Seed default settings
 const defaults = {
   business_name: 'FS Drilling and Construction Services',
-  phone: '+233000000000',
-  whatsapp: '233000000000',
+  phone: '+233547498309 / +233560978498',
+  phone_2: '+233560978498',
+  whatsapp: '233547498309',
   email: 'info@fsdrilling.com',
   address: 'Your Business Address Here',
   hours: 'Mon - Sat: 8:00 AM - 6:00 PM',
